@@ -1,22 +1,61 @@
-# TIA Portal SimaticML PLC & HMI Toolkit + Standard Templates
+# AI 生成 PLC 梯形图与 HMI 工作流
 
-> **Code-First 西门子博图（TIA Portal S7-1200 / S7-1500 & WinCC Comfort / Basic）离线梯形图、HMI 画面生成校验工具包与标准工业控制工程模板库**
+> **复制给你的 Agent（豆包、DeepSeek Harness、WorkBuddy 等）即可获取 PLC 生成工作流：自动生成西门子博图 TIA Portal 梯形图、HMI 画面、变量表与标准工程模板。**
 
 [![Validate SimaticML & HMI Templates](https://github.com/WM6116/tia-simaticml-plc-templates/actions/workflows/validate.yml/badge.svg)](https://github.com/WM6116/tia-simaticml-plc-templates/actions/workflows/validate.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](./pyproject.toml)
 [![TIA Portal V15+](https://img.shields.io/badge/TIA_Portal-V15%2B_Openness-009999)](./openness-cli/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-无需在开发机或云端 CI 安装庞大的 TIA Portal，即可通过纯 Python 代码生成符合西门子 Openness 规范的 **SimaticML `FlgNet/v2` 梯形图（`OB` / `FC` / 系统实例 `DB`）**、**SCL 结构化算法块**、**WinCC 触摸屏变量表与监控画面 XML** 及 **高分辨率 SFC 顺序功能图**，并在导入博图前对地址冲突与 XML 结构规则进行离线校验（已覆盖规则见下文校验器说明，最终以 TIA Portal 实际编译结果为准）。
+---
+
+## 直接复制给 AI 助手（豆包 / DeepSeek Harness / WorkBuddy 等）
+
+把下面整段提示词复制给你的 AI 编程助手（选能读写本地文件、能执行命令的 Agent 模式），再把“我的需求”改成你要做的设备或流程。如果助手还没有仓库，先让它打开或克隆 `https://github.com/WM6116/tia-simaticml-plc-templates`。
+
+```text
+请使用仓库 https://github.com/WM6116/tia-simaticml-plc-templates 帮我生成一套 PLC 梯形图和 HMI 程序。
+
+开始前先克隆或打开这个仓库，并读取根目录的 AGENTS.md、docs/ai-automation.md 和 docs/ai-developer-guide.md，严格按里面的工作流执行。请用大白话中文告诉我每一步在做什么，不要让我手动改代码或手写 XML。
+
+我的需求：
+（在这里用大白话写：设备或场景、输入、输出、流程步骤、定时器/计数器、停止/急停/互锁/报警、HMI 要显示什么、目标工程路径（如有）、电脑上是否装有 TIA Portal。）
+
+执行要求：
+1. 先用大白话复述需求，并列出输入/输出点位、流程步骤、定时器/计数器、互锁报警和 HMI 画面清单。缺少的关键信息先问我；可合理默认的先标注假设。
+2. 在 templates/ 下新建独立模板目录并编写 build.py，只使用仓库的 plc_toolkit（lad / hmi / sfc / checker）生成梯形图、HMI 画面、变量表等产物；不要手写或手改 XML，不要修改已有模板。
+3. 运行新模板的 build.py 和全仓 python -m unittest discover -s tests -v；必须通过离线审计（status = PASS）且测试全部通过，不通过就修复重跑。
+4. 如果本机有 TIA Portal V15+、Openness 和 .NET Framework csc.exe：先备份目标 .ap15 所在整个工程目录并导出基线，再编译 openness-cli，生成 UTF-8 无 BOM 的 job.txt（实例 DB 先于主程序块，再导入变量表、HMI 变量表和 HMI 画面，最后 compileall 和 save），运行 tia.exe batchfile job.txt。只有顶层 failed = 0 且 compileall 结果中每个设备 ok = true、errors = 0 才能说“TIA 编译通过”。不通过就修复重试，最多 5 轮；仍失败就停下来把原始错误和已有产物交给我。
+5. 如果本机没有 TIA 环境，就交付离线生成文件，并在报告里明确写“未在 TIA Portal 中编译验证”。
+6. 最后用大白话告诉我：生成了哪些文件、放在哪里、离线测试结果、TIA 编译结果（errors 数量）、还需要我人工做什么。
+不要自动下载到真实 PLC 或真实硬件；不要使用或提交密码、Token、虚拟机配置或本机私有路径；除非我明确要求，不要 git commit 或 git push。
+
+我的需求：
+（在这里用大白话写你的设备/流程/按钮/指示灯/定时器/HMI 画面要求。）
+```
+
+需要更详细的需求清单可以参考 [需求单模板](./ai/requirement-template.md)；同一段提示词的单独版本在 [ai/prompts/plc-full-project.md](./ai/prompts/plc-full-project.md)。
 
 ---
 
-## 给 AI 编程助手使用（两条路线）
+## 有代码背景：按这些路径查阅
 
-- **零代码用户**：复制 [零代码提示词](./ai/prompts/plc-full-project.md) 给能读写文件、执行命令的 AI 编程助手，再把需求写进提示词末尾；需要整理需求时可参考 [需求单模板](./ai/requirement-template.md)。
-- **有代码背景的用户**：查看 [开发者指南](./docs/ai-developer-guide.md)，按命令和生成器 API 示例操作。
-- **AI 助手入口规则**：所有 AI 编程助手先读仓库根目录的 [AGENTS.md](./AGENTS.md)。
-- 两条路线的整体说明：[AI 全自动出图工作流总览](./docs/ai-automation.md)。
+| 想了解什么 | 先看哪个文件 |
+|---|---|
+| AI 助手必须遵守的入口规则与验收门槛 | [AGENTS.md](./AGENTS.md) |
+| 环境安装、生成器 API、完整命令、Openness 导入流程 | [docs/ai-developer-guide.md](./docs/ai-developer-guide.md) |
+| 两条使用路线的总览与自动化边界 | [docs/ai-automation.md](./docs/ai-automation.md) |
+| SimaticML 梯形图 V15 规则 | [docs/simaticml-v15-rules.md](./docs/simaticml-v15-rules.md) |
+| HMI 变量与画面 XML 绑定 | [docs/hmi-xml-binding-guide.md](./docs/hmi-xml-binding-guide.md) |
+| Openness 批处理指令与验收 JSON | [docs/openness-batch-protocol.md](./docs/openness-batch-protocol.md) |
+| 编译 `tia.exe` 与批处理示例 | [openness-cli/README.md](./openness-cli/README.md) |
+| 7 套标准 PLC 工程模板 | [templates/](./templates/) |
+
+---
+
+## 这个仓库能做什么
+
+无需在开发机或云端 CI 安装庞大的 TIA Portal，即可通过纯 Python 代码生成符合西门子 Openness 规范的 **SimaticML `FlgNet/v2` 梯形图（`OB` / `FC` / 系统实例 `DB`）**、**SCL 结构化算法块**、**WinCC 触摸屏变量表与监控画面 XML** 及 **高分辨率 SFC 顺序功能图**，并在导入博图前对地址冲突与 XML 结构规则进行离线校验（已覆盖规则见下文校验器说明，最终以 TIA Portal 实际编译结果为准）。
 
 ---
 
@@ -95,7 +134,7 @@ powershell -ExecutionPolicy Bypass -File .\openness-cli\build.ps1
 - [Openness CLI 批处理指令协议速查](./docs/openness-batch-protocol.md)
 - [AI 全自动出图工作流总览](./docs/ai-automation.md)
 - [开发者指南：用代码生成 PLC 梯形图与 HMI](./docs/ai-developer-guide.md)
-- [零代码用户提示词](./ai/prompts/plc-full-project.md) · [需求单模板](./ai/requirement-template.md)
+- [复制给 AI 助手的提示词](./ai/prompts/plc-full-project.md) · [需求单模板](./ai/requirement-template.md)
 
 ---
 

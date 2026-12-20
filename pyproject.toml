@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tia-simaticml-plc-templates"
-version = "1.1.0"
-description = "Code-First Siemens TIA Portal (S7-1200/1500) SimaticML LAD/SCL, WinCC HMI XML Toolkit & Standard Project Templates"
+version = "1.1.1"
+description = "AI 生成 PLC 梯形图工作流：西门子 TIA Portal (S7-1200/1500) SimaticML LAD/SCL、WinCC HMI 生成工具包与标准工程模板"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

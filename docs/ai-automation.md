@@ -1,21 +1,24 @@
 # AI 全自动出图工作流（总览）
 
-本仓库提供两条使用路线：不会写代码的用户直接复制一段提示词交给 AI 编程助手；有代码背景的用户按下方的开发者指南操作。
+本仓库提供两种上手方式：直接把提示词复制给你的 Agent（豆包、DeepSeek Harness、WorkBuddy 等）；或者有代码背景时按路径直接查阅开发者文档。
 
-## 路线 A：零代码用户
+## 方式 A：复制给你的 Agent（豆包 / DeepSeek Harness / WorkBuddy 等）
 
-适合没有编程基础、但想让 AI 帮忙生成 PLC 梯形图和 HMI 的用户。
+不需要先打开指南：复制提示词，写上你的需求即可。首页 [README](../README.md) 顶部已经直接放了可复制的提示词；单独版本在 [ai/prompts/plc-full-project.md](../ai/prompts/plc-full-project.md)。
 
 1. 准备一个能读写本地文件、能执行命令的 AI 编程助手，并把本仓库交给它（克隆到本地，或下载 ZIP 后打开该目录）。
-2. 打开 [零代码提示词](../ai/prompts/plc-full-project.md)，复制里面的整段提示词。
-3. 在提示词最后“我的需求”处，用大白话写清楚你要做什么；不确定的内容可以参考 [需求单模板](../ai/requirement-template.md)。
-4. 把整段内容发给 AI 助手，让它按仓库规则完成生成、离线校验、必要的 TIA Portal 导入编译和报告。
+2. 复制提示词整段内容，把最后“我的需求”改成你的大白话需求；不确定的内容可以参考 [需求单模板](../ai/requirement-template.md)。
+3. 把整段内容发给 AI 助手，让它按仓库规则完成生成、离线校验、必要的 TIA Portal 导入编译和报告。
 
 提示词已经内置了：先读仓库规则、只使用生成器、必须通过离线检查和测试、TIA 编译必须满足 `errors=0`、失败要如实报告等约束。
 
-## 路线 B：有代码背景的用户
+## 方式 B：有代码背景的查阅路径
 
-直接阅读 [开发者指南](ai-developer-guide.md)，其中包含环境安装、生成器 API 示例、完整命令、Openness 批处理流程、验收判据和扩展方式。
+- 环境安装、生成器 API、完整命令、Openness 导入流程：[开发者指南](ai-developer-guide.md)
+- AI 助手入口规则与验收门槛：[AGENTS.md](../AGENTS.md)
+- SimaticML / HMI / Openness 规则：[docs 文档目录](.)
+- Openness CLI 编译与批处理示例：[openness-cli/README.md](../openness-cli/README.md)
+- 7 套标准模板：[templates/](../templates/)
 
 ## 自动化流程
 
