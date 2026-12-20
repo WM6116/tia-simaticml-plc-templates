@@ -11,6 +11,15 @@
 
 ---
 
+## 给 AI 编程助手使用（两条路线）
+
+- **零代码用户**：复制 [零代码提示词](./ai/prompts/plc-full-project.md) 给能读写文件、执行命令的 AI 编程助手，再把需求写进提示词末尾；需要整理需求时可参考 [需求单模板](./ai/requirement-template.md)。
+- **有代码背景的用户**：查看 [开发者指南](./docs/ai-developer-guide.md)，按命令和生成器 API 示例操作。
+- **AI 助手入口规则**：所有 AI 编程助手先读仓库根目录的 [AGENTS.md](./AGENTS.md)。
+- 两条路线的整体说明：[AI 全自动出图工作流总览](./docs/ai-automation.md)。
+
+---
+
 ## 1. 架构概览
 
 ```mermaid
@@ -84,6 +93,9 @@ powershell -ExecutionPolicy Bypass -File .\openness-cli\build.ps1
 - [SimaticML `FlgNet/v2` 梯形图生成与 V15 严格校验规范](./docs/simaticml-v15-rules.md)
 - [WinCC Classic (Comfort/Basic) 绝对地址变量绑定与画面生成指南](./docs/hmi-xml-binding-guide.md)
 - [Openness CLI 批处理指令协议速查](./docs/openness-batch-protocol.md)
+- [AI 全自动出图工作流总览](./docs/ai-automation.md)
+- [开发者指南：用代码生成 PLC 梯形图与 HMI](./docs/ai-developer-guide.md)
+- [零代码用户提示词](./ai/prompts/plc-full-project.md) · [需求单模板](./ai/requirement-template.md)
 
 ---
 
