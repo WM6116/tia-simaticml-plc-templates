@@ -1,6 +1,6 @@
 # 开发者指南：用代码生成 PLC 梯形图与 HMI
 
-本指南面向有 Python / TIA Portal 基础的开发者，说明如何调用 `plc_toolkit` 生成产物，并通过 `openness-cli` 导入 TIA Portal 编译。
+本指南说明如何自己动手用代码生成 PLC 梯形图与 HMI：调用 `plc_toolkit` 生成产物，并通过 `openness-cli` 导入 TIA Portal 编译。
 
 ## 环境要求
 

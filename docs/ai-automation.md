@@ -1,6 +1,6 @@
 # AI 全自动出图工作流（总览）
 
-本仓库提供两种上手方式：直接把提示词复制给你的 Agent（豆包、DeepSeek Harness、WorkBuddy 等）；或者有代码背景时按路径直接查阅开发者文档。
+本仓库提供两种上手方式：直接把提示词复制给你的 Agent（豆包、DeepSeek Harness、WorkBuddy 等）；或者自己动手改模板、看 API 和底层规则。
 
 ## 方式 A：复制给你的 Agent（豆包 / DeepSeek Harness / WorkBuddy 等）
 
@@ -12,7 +12,9 @@
 
 提示词已经内置了：先读仓库规则、只使用生成器、必须通过离线检查和测试、TIA 编译必须满足 `errors=0`、失败要如实报告等约束。
 
-## 方式 B：有代码背景的查阅路径
+## 方式 B：从这里开始
+
+想自己改模板、写生成脚本或了解底层原理，从这里开始：
 
 - 环境安装、生成器 API、完整命令、Openness 导入流程：[开发者指南](ai-developer-guide.md)
 - AI 助手入口规则与验收门槛：[AGENTS.md](../AGENTS.md)

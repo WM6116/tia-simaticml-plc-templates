@@ -38,18 +38,20 @@
 
 ---
 
-## 有代码背景：按这些路径查阅
+## 从这里开始
 
-| 想了解什么 | 先看哪个文件 |
+想自己改模板、写生成脚本，或者了解底层原理，从这里开始：
+
+| 你想做什么 | 从哪里开始 |
 |---|---|
-| AI 助手必须遵守的入口规则与验收门槛 | [AGENTS.md](./AGENTS.md) |
-| 环境安装、生成器 API、完整命令、Openness 导入流程 | [docs/ai-developer-guide.md](./docs/ai-developer-guide.md) |
-| 两条使用路线的总览与自动化边界 | [docs/ai-automation.md](./docs/ai-automation.md) |
-| SimaticML 梯形图 V15 规则 | [docs/simaticml-v15-rules.md](./docs/simaticml-v15-rules.md) |
-| HMI 变量与画面 XML 绑定 | [docs/hmi-xml-binding-guide.md](./docs/hmi-xml-binding-guide.md) |
-| Openness 批处理指令与验收 JSON | [docs/openness-batch-protocol.md](./docs/openness-batch-protocol.md) |
+| 先让 AI 助手按仓库规则工作 | [AGENTS.md](./AGENTS.md) |
+| 自己安装环境、运行命令、看 API 示例 | [docs/ai-developer-guide.md](./docs/ai-developer-guide.md) |
+| 总览两条路线与自动化边界 | [docs/ai-automation.md](./docs/ai-automation.md) |
+| 了解 SimaticML 梯形图 V15 规则 | [docs/simaticml-v15-rules.md](./docs/simaticml-v15-rules.md) |
+| 绑定 HMI 变量与画面 XML | [docs/hmi-xml-binding-guide.md](./docs/hmi-xml-binding-guide.md) |
+| 查看 Openness 批处理指令与验收 JSON | [docs/openness-batch-protocol.md](./docs/openness-batch-protocol.md) |
 | 编译 `tia.exe` 与批处理示例 | [openness-cli/README.md](./openness-cli/README.md) |
-| 7 套标准 PLC 工程模板 | [templates/](./templates/) |
+| 直接使用 7 套标准 PLC 工程模板 | [templates/](./templates/) |
 
 ---
 
