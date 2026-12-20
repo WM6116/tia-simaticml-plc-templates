@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tia-simaticml-plc-templates"
+version = "1.0.0"
+description = "Code-First Siemens TIA Portal (S7-1200/1500) SimaticML LAD/SCL, WinCC HMI XML Toolkit & Standard Project Templates"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0.0",
+]
+keywords = ["plc", "siemens", "tia-portal", "openness", "simaticml", "ladder-logic", "wincc", "hmi", "industrial-automation"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

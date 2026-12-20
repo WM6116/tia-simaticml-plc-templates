@@ -1,0 +1,44 @@
+# === Siemens TIA Portal Binary Project Blobs (Keep repo pure Code/SimaticML) ===
+*.ap1*
+*.zap*
+*.al1*
+*.pma1*
+IM/
+System/
+XRef/
+AdditionalFiles/
+Logs/
+
+# === Openness Compiled Binaries ===
+openness-cli/bin/
+*.exe
+*.dll
+*.pdb
+
+# === Local VM / Credentials / Office Documents (Never Commit) ===
+*.vmx
+*.vmdk
+*.vmsd
+*.nvram
+*config.local*
+vm-ops-local/
+runs/
+*.docx
+*.doc
+*.pdf
+
+# === Local logs / secrets ===
+*.log
+.env
+.env.*
+
+# === Python & IDE ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+*.egg-info/
+.pytest_cache/
+.vscode/
+.idea/

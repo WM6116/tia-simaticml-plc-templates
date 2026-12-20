@@ -1,0 +1,6 @@
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+  "斜边C" := SQRT("直角边A" * "直角边A" + "直角边B" * "直角边B");
+END_ORGANIZATION_BLOCK

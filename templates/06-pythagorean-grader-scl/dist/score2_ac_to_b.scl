@@ -1,0 +1,10 @@
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+  IF "斜边C" > "直角边A" THEN
+    "直角边B" := SQRT("斜边C" * "斜边C" - "直角边A" * "直角边A");
+  ELSE
+    "直角边B" := 0.0;
+  END_IF;
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,8 @@
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+  "斜边C" := SQRT("直角边A" * "直角边A" + "直角边B" * "直角边B");
+  "周长L" := "直角边A" + "直角边B" + "斜边C";
+  "面积S" := ("直角边A" * "直角边B") / 2.0;
+END_ORGANIZATION_BLOCK
